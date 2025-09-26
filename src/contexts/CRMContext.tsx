@@ -2,7 +2,7 @@
 import React, { createContext, useContext, ReactNode } from 'react';
 import useCRMContext from '../hooks/use-crm-context';
 
-// Création du contexte avec les types appropriés
+// Context creation with appropriate types
 interface CRMContextType {
   lastSync: Date;
   isRefreshing: boolean;
@@ -34,12 +34,12 @@ export const CRMProvider: React.FC<CRMProviderProps> = ({ children }) => {
   );
 };
 
-// Hook personnalisé pour utiliser le contexte
+// Custom hook to use the context
 export const useCRM = () => {
   const context = useContext(CRMContext);
   
   if (context === undefined) {
-    throw new Error('useCRM doit être utilisé à l\'intérieur d\'un CRMProvider');
+    throw new Error('useCRM must be used within a CRMProvider');
   }
   
   return context;

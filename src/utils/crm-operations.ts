@@ -7,7 +7,7 @@ import { exportToCSV, exportToExcel, exportToPDF, importFromCSV } from './crm-da
 export const formatDate = (date: Date | string): string => {
   if (!date) return '';
   const dateObj = typeof date === 'string' ? new Date(date) : date;
-  return dateObj.toLocaleDateString('fr-FR', {
+  return dateObj.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -18,9 +18,9 @@ export const formatDate = (date: Date | string): string => {
  * Format currency with euro symbol
  */
 export const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('fr-FR', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'EUR',
+    currency: 'USD',
     minimumFractionDigits: 2
   }).format(amount);
 };
@@ -128,12 +128,12 @@ export const getStatusColor = (status: string): string => {
     'pending': 'bg-yellow-100 text-yellow-800',
     'completed': 'bg-blue-100 text-blue-800',
     'cancelled': 'bg-red-100 text-red-800',
-    'En culture': 'bg-green-100 text-green-800',
-    'En récolte': 'bg-blue-100 text-blue-800',
-    'En préparation': 'bg-yellow-100 text-yellow-800',
-    'Atteint': 'bg-green-100 text-green-800',
-    'En progrès': 'bg-blue-100 text-blue-800',
-    'En retard': 'bg-red-100 text-red-800'
+    'In cultivation': 'bg-green-100 text-green-800',
+    'Harvesting': 'bg-blue-100 text-blue-800',
+    'In preparation': 'bg-yellow-100 text-yellow-800',
+    'Reached': 'bg-green-100 text-green-800',
+    'In progress': 'bg-blue-100 text-blue-800',
+    'Delayed': 'bg-red-100 text-red-800'
   };
   
   return statusColors[status.toLowerCase()] || 'bg-gray-100 text-gray-800';
@@ -172,11 +172,11 @@ export const enhancedExport = async (
   options = {}
 ): Promise<boolean> => {
   if (!data || data.length === 0) {
-    toast.error("Aucune donnée à exporter");
+    toast.error("No data to export");
     return false;
   }
   
-  toast.info(`Préparation de l'export au format ${format.toUpperCase()}...`);
+  toast.info(`Preparing export in ${format.toUpperCase()} format...`);
   
   try {
     let success = false;
@@ -194,13 +194,13 @@ export const enhancedExport = async (
     }
     
     if (success) {
-      toast.success(`Export ${format.toUpperCase()} réussi`);
+      toast.success(`${format.toUpperCase()} export successful`);
     }
     
     return success;
   } catch (error) {
     console.error(`Error exporting data:`, error);
-    toast.error(`Erreur lors de l'export au format ${format.toUpperCase()}`);
+    toast.error(`Error during ${format.toUpperCase()} export`);
     return false;
   }
 };
@@ -215,17 +215,17 @@ export const enhancedImport = async (
   validateRow?: (row: any) => boolean
 ): Promise<boolean> => {
   if (!file) {
-    toast.error("Aucun fichier sélectionné");
+    toast.error("No file selected");
     return false;
   }
   
-  toast.info("Importation en cours...");
+  toast.info("Import in progress...");
   
   try {
     const data = await importFromCSV(file);
     
     if (!data || data.length === 0) {
-      toast.error("Aucune donnée valide trouvée dans le fichier");
+      toast.error("No valid data found in the file");
       return false;
     }
     
@@ -236,7 +236,7 @@ export const enhancedImport = async (
       );
       
       if (invalidRows.length > 0) {
-        toast.warning(`${invalidRows.length} ligne(s) ignorée(s) car des champs obligatoires sont manquants`);
+        toast.warning(`${invalidRows.length} row(s) ignored due to missing required fields`);
       }
     }
     
@@ -245,21 +245,21 @@ export const enhancedImport = async (
     if (validateRow) {
       validData = data.filter(validateRow);
       if (validData.length < data.length) {
-        toast.warning(`${data.length - validData.length} ligne(s) ignorée(s) suite à la validation personnalisée`);
+        toast.warning(`${data.length - validData.length} row(s) ignored due to custom validation`);
       }
     }
     
     if (validData.length === 0) {
-      toast.error("Aucune donnée valide après validation");
+      toast.error("No valid data after validation");
       return false;
     }
     
     onComplete(validData);
-    toast.success(`${validData.length} enregistrement(s) importé(s) avec succès`);
+    toast.success(`${validData.length} record(s) imported successfully`);
     return true;
   } catch (error) {
     console.error("Import error:", error);
-    toast.error("Erreur lors de l'importation des données");
+    toast.error("Error during data import");
     return false;
   }
 };

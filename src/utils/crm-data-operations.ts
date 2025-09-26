@@ -20,11 +20,11 @@ export const exportToCSV = (data: any[], fileName: string): boolean => {
     link.click();
     document.body.removeChild(link);
     
-    toast.success("Données exportées avec succès au format CSV");
+    toast.success("Data exported successfully to CSV format");
     return true;
   } catch (error) {
     console.error("Export error:", error);
-    toast.error("Erreur lors de l'exportation des données");
+    toast.error("Error during data export");
     return false;
   }
 };
@@ -39,7 +39,7 @@ export const exportToExcel = (data: any[], fileName: string): boolean => {
     return exportToCSV(data, fileName);
   } catch (error) {
     console.error("Export error:", error);
-    toast.error("Erreur lors de l'exportation des données");
+    toast.error("Error during data export");
     return false;
   }
 };
@@ -50,7 +50,7 @@ export const exportToExcel = (data: any[], fileName: string): boolean => {
 export const exportToPDF = async (data: any[], fileName: string, options: any = {}): Promise<boolean> => {
   try {
     // Show toast notification
-    toast.info("Génération du PDF en cours...");
+    toast.info("PDF generation in progress...");
     
     // Create HTML content based on template type
     let htmlContent = '';
@@ -71,7 +71,7 @@ export const exportToPDF = async (data: any[], fileName: string, options: any = 
     const printWindow = window.open('', '_blank');
     
     if (!printWindow) {
-      toast.error("Impossible d'ouvrir la fenêtre d'impression");
+      toast.error("Unable to open print window");
       return false;
     }
     
@@ -85,17 +85,17 @@ export const exportToPDF = async (data: any[], fileName: string, options: any = 
       try {
         printWindow.focus();
         printWindow.print();
-        toast.success("PDF généré avec succès");
+        toast.success("PDF generated successfully");
       } catch (printError) {
         console.error("Print error:", printError);
-        toast.error("Erreur lors de l'impression du PDF");
+        toast.error("Error during PDF printing");
       }
     }, 1000);
     
     return true;
   } catch (error) {
     console.error("PDF export error:", error);
-    toast.error("Erreur lors de la génération du PDF");
+    toast.error("Error during PDF generation");
     return false;
   }
 };
@@ -128,68 +128,68 @@ const createTechnicalSheetHTML = (item: any, title: string): string => {
       <body>
         <div class="technical-sheet">
           <div class="technical-sheet-header">
-            <h1>${item.nom || 'Culture'}</h1>
-            <p><em>${item.nomScientifique || ''}</em></p>
+            <h1>${item.name || item.nom || 'Crop'}</h1>
+            <p><em>${item.scientificName || item.nomScientifique || ''}</em></p>
           </div>
           
           <div class="section">
-            <h2>Informations générales</h2>
+            <h2>General Information</h2>
             <div class="property-grid">
               <div class="property">
-                <span class="property-label">Famille:</span>
-                ${item.famille || ''}
+                <span class="property-label">Family:</span>
+                ${item.family || item.famille || ''}
               </div>
               <div class="property">
-                <span class="property-label">Origine:</span>
-                ${item.origine || ''}
+                <span class="property-label">Origin:</span>
+                ${item.origin || item.origine || ''}
               </div>
               <div class="property">
                 <span class="property-label">Type:</span>
                 ${item.type || ''}
               </div>
               <div class="property">
-                <span class="property-label">Saison de culture:</span>
-                ${item.saisonCulture || ''}
+                <span class="property-label">Growing season:</span>
+                ${item.growingSeason || item.saisonCulture || ''}
               </div>
             </div>
           </div>
           
           <div class="section">
-            <h2>Conditions de culture</h2>
+            <h2>Growing Conditions</h2>
             <div class="property-grid">
               <div class="property">
-                <span class="property-label">Type de sol:</span>
-                ${item.typeSol || ''}
+                <span class="property-label">Soil type:</span>
+                ${item.soilType || item.typeSol || ''}
               </div>
               <div class="property">
-                <span class="property-label">Besoin en eau:</span>
-                ${item.besoinEau || ''}
+                <span class="property-label">Water needs:</span>
+                ${item.waterNeeds || item.besoinEau || ''}
               </div>
               <div class="property">
-                <span class="property-label">Fertilisation:</span>
-                ${item.fertilisation || ''}
+                <span class="property-label">Fertilization:</span>
+                ${item.fertilization || item.fertilisation || ''}
               </div>
               <div class="property">
-                <span class="property-label">Période de récolte:</span>
-                ${item.periodeRecolte || ''}
+                <span class="property-label">Harvest period:</span>
+                ${item.harvestPeriod || item.periodeRecolte || ''}
               </div>
               <div class="property">
-                <span class="property-label">Rendement par hectare:</span>
-                ${item.rendementHectare || ''}
+                <span class="property-label">Yield per hectare:</span>
+                ${item.yieldPerHectare || item.rendementHectare || ''}
               </div>
             </div>
           </div>
           
           <div class="section">
-            <h2>Problèmes phytosanitaires</h2>
+            <h2>Phytosanitary Issues</h2>
             <div class="property-grid">
               <div class="property">
-                <span class="property-label">Ravageurs:</span>
-                ${item.ravageurs || ''}
+                <span class="property-label">Pests:</span>
+                ${item.pests || item.ravageurs || ''}
               </div>
               <div class="property">
-                <span class="property-label">Maladies:</span>
-                ${item.maladies || ''}
+                <span class="property-label">Diseases:</span>
+                ${item.diseases || item.maladies || ''}
               </div>
             </div>
           </div>
@@ -197,7 +197,7 @@ const createTechnicalSheetHTML = (item: any, title: string): string => {
           <div class="section">
             <h2>Notes</h2>
             <div class="notes">
-              ${item.notes || 'Aucune note disponible'}
+              ${item.notes || 'No notes available'}
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ const createReportHTML = (data: any[], title: string, columns: { key: string, he
     return `<tr>${cells}</tr>`;
   }).join('');
 
-  const currentDate = new Date().toLocaleDateString('fr-FR', {
+  const currentDate = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -262,7 +262,7 @@ const createReportHTML = (data: any[], title: string, columns: { key: string, he
           </div>
           
           <div class="report-summary">
-            <p>Ce rapport contient ${data.length} enregistrement${data.length > 1 ? 's' : ''} au total.</p>
+            <p>This report contains ${data.length} record${data.length > 1 ? 's' : ''} in total.</p>
           </div>
           
           <table>
@@ -275,7 +275,7 @@ const createReportHTML = (data: any[], title: string, columns: { key: string, he
           </table>
           
           <div class="footer">
-            <p>Agri Dom - Rapport généré le ${currentDate}</p>
+            <p>Agri Dom - Report generated on ${currentDate}</p>
           </div>
         </div>
       </body>
@@ -348,17 +348,17 @@ export const importFromCSV = (file: File): Promise<any[]> => {
         const parsedData = results.data as any[];
         
         if (parsedData.length === 0) {
-          toast.error("Aucune donnée valide n'a été trouvée dans le fichier");
+          toast.error("No valid data found in the file");
           reject("No valid data found");
           return;
         }
         
-        toast.success(`${parsedData.length} enregistrements importés avec succès`);
+        toast.success(`${parsedData.length} records imported successfully`);
         resolve(parsedData);
       },
       error: (error) => {
         console.error("Import error:", error);
-        toast.error("Erreur lors de l'importation des données");
+        toast.error("Error during data import");
         reject(error);
       }
     });
@@ -394,7 +394,7 @@ export const printData = (
       const printWindow = window.open('', '_blank');
       
       if (!printWindow) {
-        toast.error("Impossible d'ouvrir la fenêtre d'impression");
+        toast.error("Unable to open print window");
         resolve(false);
         return;
       }
@@ -409,18 +409,18 @@ export const printData = (
         try {
           printWindow.focus();
           printWindow.print();
-          toast.success("Document prêt pour impression");
+          toast.success("Document ready for printing");
           resolve(true);
         } catch (printError) {
           console.error("Print error:", printError);
-          toast.error("Erreur lors de l'impression");
+          toast.error("Error during printing");
           resolve(false);
         }
       }, 1000);
       
     } catch (error) {
       console.error("Print error:", error);
-      toast.error("Erreur lors de la préparation de l'impression");
+      toast.error("Error during print preparation");
       resolve(false);
     }
   });

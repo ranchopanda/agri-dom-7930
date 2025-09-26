@@ -22,8 +22,8 @@ const ParcelsPage = () => {
     handleTitleChange, 
     handleDescriptionChange 
   } = usePageMetadata({
-    defaultTitle: 'Gestion des Parcelles',
-    defaultDescription: 'Gérez, organisez et optimisez toutes vos parcelles agricoles'
+    defaultTitle: 'Parcel Management',
+    defaultDescription: 'Manage, organize and optimize all your agricultural parcels'
   });
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -44,20 +44,20 @@ const ParcelsPage = () => {
   });
   
   const [activeParcelAlerts, setActiveParcelAlerts] = useState([
-    { id: 1, parcel: 'Parcelle A12', type: 'Pluie intense', severity: 'Haute' },
-    { id: 2, parcel: 'Parcelle B05', type: 'Sécheresse', severity: 'Moyenne' }
+    { id: 1, parcel: 'Parcel A12', type: 'Heavy rain', severity: 'High' },
+    { id: 2, parcel: 'Parcel B05', type: 'Drought', severity: 'Medium' }
   ]);
 
   // Simuler la synchronisation des données avec les autres modules
   useEffect(() => {
     const syncWithOtherModules = () => {
-      console.log("Synchronisation des données avec les modules de cultures et de statistiques");
+      console.log("Synchronizing data with crop and statistics modules");
       
       // Simule un délai de synchronisation
       const timer = setTimeout(() => {
         setLastSyncDate(new Date());
         syncDataAcrossCRM();
-        console.log("Les données des parcelles sont maintenant synchronisées avec tous les modules");
+        console.log("Parcel data is now synchronized with all modules");
       }, 1500);
       
       return () => clearTimeout(timer);
@@ -67,8 +67,8 @@ const ParcelsPage = () => {
   }, [syncDataAcrossCRM]);
 
   const handleExportData = () => {
-    console.log("L'export de toutes les données des parcelles a démarré");
-    console.log("Les données exportées sont maintenant disponibles dans le module Statistiques");
+    console.log("Export of all parcel data has started");
+    console.log("Exported data is now available in the Statistics module");
   };
 
   const handleImportData = () => {
@@ -77,26 +77,26 @@ const ParcelsPage = () => {
   
   const handleImportConfirm = (importType: string) => {
     setImportDialogOpen(false);
-    console.log(`Les données ${importType} ont été importées avec succès`);
-    console.log("Les modules Cultures et Statistiques ont été mis à jour avec les nouvelles données");
+    console.log(`${importType} data has been imported successfully`);
+    console.log("Crop and Statistics modules have been updated with new data");
   };
   
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchTerm) {
-      console.log(`Recherche effectuée pour "${searchTerm}"`);
+      console.log(`Search performed for "${searchTerm}"`);
     }
   };
   
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'Basse':
+      case 'Low':
         return 'bg-green-100 text-green-800';
-      case 'Moyenne':
+      case 'Medium':
         return 'bg-yellow-100 text-yellow-800';
-      case 'Haute':
+      case 'High':
         return 'bg-orange-100 text-orange-800';
-      case 'Extrême':
+      case 'Extreme':
         return 'bg-red-100 text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
