@@ -37,17 +37,17 @@ const InventoryPage = () => {
     handleTitleChange, 
     handleDescriptionChange 
   } = usePageMetadata({
-    defaultTitle: 'Gestion des Stocks et Récoltes',
-    defaultDescription: 'Gérez votre inventaire et suivez les niveaux de stock de vos cultures guadeloupéennes'
+    defaultTitle: 'Stock and Harvest Management',
+    defaultDescription: 'Manage your inventory and track stock levels of your Guadeloupe crops'
   });
 
   const handleExportData = () => {
     if (activeTab === 'inventory') {
-      console.log("Export des données d'inventaire lancé");
+      console.log("Inventory data export started");
     } else if (activeTab === 'crops') {
-      console.log("Export des données de cultures");
+      console.log("Crop data export");
     } else if (activeTab === 'weather') {
-      console.log("Export des données météo");
+      console.log("Weather data export");
     }
   };
 
@@ -61,7 +61,7 @@ const InventoryPage = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    console.log(`Importation du fichier ${file.name}`);
+    console.log(`Importing file ${file.name}`);
     
     // Reset file input
     if (fileInputRef.current) {
@@ -71,10 +71,10 @@ const InventoryPage = () => {
 
   const handleAddItem = () => {
     const actionText = activeTab === 'inventory' ? 'stock' : 
-                      activeTab === 'crops' ? 'culture' : 
-                      activeTab === 'weather' ? 'alerte' : 'élément';
+                      activeTab === 'crops' ? 'crop' : 
+                      activeTab === 'weather' ? 'alert' : 'item';
                       
-    console.log(`Fonctionnalité d'ajout de ${actionText} activée`);
+    console.log(`Add ${actionText} functionality activated`);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -84,7 +84,7 @@ const InventoryPage = () => {
 
   const handleDownloadTemplate = () => {
     downloadInventoryTemplate();
-    console.log("Téléchargement du modèle d'inventaire");
+    console.log("Downloading inventory template");
   };
 
   const renderTabActions = () => {
@@ -94,17 +94,17 @@ const InventoryPage = () => {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="whitespace-nowrap transition-colors hover:bg-gray-100">
               <Download className="mr-2 h-4 w-4" />
-              Exporter
+              Export
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="bg-white border shadow-lg">
             <DropdownMenuItem onClick={handleExportData} className="cursor-pointer">
               <FileDown className="mr-2 h-4 w-4" />
-              Exporter CSV
+              Export CSV
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleExportData} className="cursor-pointer">
               <BarChart2 className="mr-2 h-4 w-4" />
-              Exporter PDF
+              Export PDF
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

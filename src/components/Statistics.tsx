@@ -31,8 +31,8 @@ const Statistics = () => {
   
   const getChartTitle = () => {
     switch (currentChart) {
-      case 'yields': return 'Évolution des rendements';
-      case 'financial': return 'Analyse financière';
+      case 'yields': return 'Yield Evolution';
+      case 'financial': return 'Financial Analysis';
       case 'environmental': return 'Indicateurs environnementaux';
       default: return 'Statistiques';
     }
@@ -40,10 +40,10 @@ const Statistics = () => {
   
   const getChartDescription = () => {
     switch (currentChart) {
-      case 'yields': return 'Évolution des rendements par culture au fil des années';
-      case 'financial': return 'Analyse détaillée des performances financières';
+      case 'yields': return 'Yield evolution by crop over the years';
+      case 'financial': return 'Detailed analysis of financial performance';
       case 'environmental': return 'Suivi des indicateurs de performance environnementale';
-      default: return 'Données statistiques de votre exploitation';
+      default: return 'Statistical data from your farm';
     }
   };
 
@@ -74,13 +74,13 @@ const Statistics = () => {
         return [
           { key: "name", header: "Culture" },
           { key: "current", header: "Rendement actuel" },
-          { key: "previous", header: "Rendement précédent" },
-          { key: "unit", header: "Unité" }
+          { key: "previous", header: "Previous Yield" },
+          { key: "unit", header: "Unit" }
         ];
       case 'financial':
         return [
           { key: "name", header: "Parcelle" },
-          { key: "profitability", header: "Rentabilité (€)" },
+          { key: "profitability", header: "Profitability (€)" },
           { key: "size", header: "Surface (ha)" },
           { key: "crop", header: "Culture" }
         ];
@@ -99,7 +99,7 @@ const Statistics = () => {
   
   // Handle export for the chart filters
   const handleExportData = async () => {
-    console.log(`Exportation des données ${currentChart} en cours...`);
+    console.log(`Exporting ${currentChart} data in progress...`);
   };
   
   return (

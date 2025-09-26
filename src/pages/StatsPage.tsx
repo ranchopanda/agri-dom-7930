@@ -19,24 +19,24 @@ interface PerformanceData {
 }
 
 const StatsPage = () => {
-  const [pageTitle, setPageTitle] = useState('Statistiques et Analyses');
-  const [pageDescription, setPageDescription] = useState('Visualisez et analysez les données de votre exploitation en Guadeloupe');
+  const [pageTitle, setPageTitle] = useState('Statistics and Analysis');
+  const [pageDescription, setPageDescription] = useState('Visualize and analyze your Guadeloupe farm data');
   const [activeView, setActiveView] = useState<'performance' | 'harvest' | 'detailed'>('performance');
   const [lastSyncDate, setLastSyncDate] = useState<Date>(new Date());
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [connectedModules, setConnectedModules] = useState<string[]>(['parcelles', 'cultures', 'finances']);
   
   const [performanceData, setPerformanceData] = useState<PerformanceData[]>([
-    { name: 'Rendement Canne à Sucre', current: 75, target: 85, unit: 't/ha' },
-    { name: 'Qualité Banane Export', current: 88, target: 95, unit: '%' },
-    { name: 'Rentabilité Ananas', current: 70, target: 80, unit: '%' },
-    { name: 'Certification Bio', current: 25, target: 40, unit: '%' },
-    { name: 'Innovation Igname', current: 60, target: 75, unit: '%' },
+    { name: 'Sugarcane Yield', current: 75, target: 85, unit: 't/ha' },
+    { name: 'Export Banana Quality', current: 88, target: 95, unit: '%' },
+    { name: 'Pineapple Profitability', current: 70, target: 80, unit: '%' },
+    { name: 'Organic Certification', current: 25, target: 40, unit: '%' },
+    { name: 'Yam Innovation', current: 60, target: 75, unit: '%' },
   ]);
   
   useEffect(() => {
     const initialSync = setTimeout(() => {
-      console.log('Les modules Parcelles, Cultures et Finances sont maintenant connectés aux statistiques');
+      console.log('Parcel, Crop and Finance modules are now connected to statistics');
     }, 1000);
     
     return () => clearTimeout(initialSync);
@@ -44,21 +44,21 @@ const StatsPage = () => {
   
   const syncData = () => {
     setIsSyncing(true);
-    console.log('Récupération des dernières données depuis tous les modules connectés...');
+    console.log('Retrieving latest data from all connected modules...');
     
     setTimeout(() => {
       setIsSyncing(false);
       setLastSyncDate(new Date());
-      console.log('Toutes les statistiques sont à jour avec les dernières données des modules');
-      console.log("Les indicateurs de performance ont été recalculés avec les dernières données");
+      console.log('All statistics are up to date with the latest module data');
+      console.log("Performance indicators have been recalculated with the latest data");
     }, 2000);
   };
   
   const columns: Column[] = [
-    { id: 'name', header: 'Indicateur', accessorKey: 'name', isEditable: true },
-    { id: 'current', header: 'Valeur actuelle', accessorKey: 'current', type: 'number', isEditable: true },
-    { id: 'target', header: 'Objectif', accessorKey: 'target', type: 'number', isEditable: true },
-    { id: 'unit', header: 'Unité', accessorKey: 'unit', isEditable: true },
+    { id: 'name', header: 'Indicator', accessorKey: 'name', isEditable: true },
+    { id: 'current', header: 'Current Value', accessorKey: 'current', type: 'number', isEditable: true },
+    { id: 'target', header: 'Target', accessorKey: 'target', type: 'number', isEditable: true },
+    { id: 'unit', header: 'Unit', accessorKey: 'unit', isEditable: true },
   ];
   
   const handleTableUpdate = (rowIndex: number, columnId: string, value: any) => {
@@ -74,8 +74,8 @@ const StatsPage = () => {
     newData[rowIndex] = updatedRow;
     setPerformanceData(newData);
     
-    console.log(`L'indicateur ${updatedRow.name} a été mis à jour avec succès.`);
-    console.log(`Les modules connectés ont été informés de la mise à jour de ${updatedRow.name}`);
+    console.log(`Indicator ${updatedRow.name} has been updated successfully.`);
+    console.log(`Connected modules have been notified of the update to ${updatedRow.name}`);
   };
   
   const handleDeleteRow = (rowIndex: number) => {
@@ -84,8 +84,8 @@ const StatsPage = () => {
     newData.splice(rowIndex, 1);
     setPerformanceData(newData);
     
-    console.log(`L'indicateur ${deletedItem.name} a été supprimé avec succès.`);
-    console.log(`Les modules connectés ont été informés de la suppression de ${deletedItem.name}`);
+    console.log(`Indicator ${deletedItem.name} has been deleted successfully.`);
+    console.log(`Connected modules have been notified of the deletion of ${deletedItem.name}`);
   };
   
   const handleAddRow = (newRow: Record<string, any>) => {
@@ -97,7 +97,7 @@ const StatsPage = () => {
     };
     setPerformanceData([...performanceData, typedRow]);
     
-    console.log(`L'indicateur ${typedRow.name} a été ajouté avec succès.`);
+    console.log(`Indicator ${typedRow.name} has been added successfully.`);
     console.log(`Les modules connectés ont été informés de l'ajout de ${typedRow.name}`);
   };
 

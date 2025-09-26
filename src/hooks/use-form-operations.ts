@@ -103,11 +103,11 @@ export const useFormOperations = <T extends Record<string, any>>(
       const strValue = String(value);
       
       if (rules.minLength && strValue.length < rules.minLength) {
-        return rules.errorMessage || `Minimum ${rules.minLength} caractères requis`;
+        return rules.errorMessage || `Minimum ${rules.minLength} characters required`;
       }
       
       if (rules.maxLength && strValue.length > rules.maxLength) {
-        return rules.errorMessage || `Maximum ${rules.maxLength} caractères autorisés`;
+        return rules.errorMessage || `Maximum ${rules.maxLength} characters allowed`;
       }
       
       if (rules.pattern && !rules.pattern.test(strValue)) {
